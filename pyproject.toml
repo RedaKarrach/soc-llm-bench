@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "socbench"
+version = "0.1.0"
+description = "Benchmark small open LLMs on SOC tasks: alert triage, ATT&CK mapping, IOC extraction, hallucination."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Mohamed Reda Karrach"}]
+dependencies = ["pandas>=2.0", "matplotlib>=3.7", "pyyaml>=6.0", "requests>=2.31"]
+
+[project.optional-dependencies]
+hf = ["torch", "transformers>=4.45", "accelerate"]
+quant = ["bitsandbytes"]
+app = ["gradio>=5.0"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+socbench = "socbench.cli:main"
+
+[tool.setuptools]
+packages = ["socbench", "socbench.tasks"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"socbench/report.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

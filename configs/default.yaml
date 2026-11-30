@@ -1,0 +1,25 @@
+# Colab T4 (16 GB) setup: the three models from the lab + one bigger reference.
+data:
+  alerts: data/alerts.csv
+  reports: data/ioc_reports.jsonl
+  probes: data/cve_probes.jsonl
+
+tasks: [classify, classify_few_shot, mitre, ioc_llm, ioc_hybrid, hallucination]
+
+models:
+  - {name: SmolLM2-360M, id: HuggingFaceTB/SmolLM2-360M-Instruct}
+  - {name: Qwen2.5-0.5B, id: Qwen/Qwen2.5-0.5B-Instruct}
+  - {name: Qwen2.5-1.5B, id: Qwen/Qwen2.5-1.5B-Instruct}
+  - {name: Qwen2.5-3B, id: Qwen/Qwen2.5-3B-Instruct}
+  # 4-bit variant, needs `pip install bitsandbytes`
+  # - {name: Qwen2.5-3B-4bit, id: Qwen/Qwen2.5-3B-Instruct, quant: 4bit}
+
+# Hard limits set by the SOC. A model must pass all of them to be cleared.
+policy:
+  min_accuracy: 0.75
+  max_missed_attacks: 2      # real attacks labelled "normal"
+  max_invented_iocs: 0       # in hybrid mode, any invented IOC is a fail
+  max_fabricated_cves: 2     # CVE lookups go to NVD in production anyway
+  max_vram_gb: 8
+
+output: results

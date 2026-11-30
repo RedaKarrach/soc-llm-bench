@@ -1,0 +1,37 @@
+id,alert,label,technique
+A01,"Linux auth.log on SRV-WMS-01: 412 failed SSH logins for user root from 45.155.205.233 in 5 minutes, then 1 success",brute_force,T1110.001
+A02,"Azure AD sign-in logs: 1 failed login each for 380 different accounts from 193.32.162.70 within 20 minutes, same password hash pattern",brute_force,T1110.003
+A03,"Windows Security 4625 x 96 on DC-01 for account svc_backup over RDP from workstation WS-LOG-22",brute_force,T1110.001
+A04,"VPN gateway: 1,250 login attempts using leaked email/password pairs against the employee portal, 14 accounts matched",brute_force,T1110.004
+A05,"Wazuh rule 5712: SSHD brute force trying to get access to the system, source 103.145.13.88, 60 attempts per minute",brute_force,T1110.001
+A06,"Okta: password spray detected, 220 users targeted with Summer2026! from 3 rotating IPs",brute_force,T1110.003
+A07,"Sysmon EID 1: winword.exe spawned powershell.exe -nop -w hidden -enc JABjAGwAaQ... on HR-PC-14",malware,T1059.001
+A08,"EDR: user opened Facture_0923.pdf.exe from Downloads, process wrote to %APPDATA%\svc\update.exe",malware,T1204.002
+A09,"File server FS-02: 18,000 files renamed to *.lockbit in 6 minutes, ransom note README.txt dropped in every folder",malware,T1486
+A10,"Sysmon EID 13: new value in HKCU\Software\Microsoft\Windows\CurrentVersion\Run pointing to C:\Users\Public\svchost32.exe",malware,T1547.001
+A11,"EDR: rundll32.exe injected code into explorer.exe memory (CreateRemoteThread) on FIN-PC-03",malware,T1055
+A12,"Defender: Trojan:Win32/AgentTesla detected and quarantined failed, process still running on LOG-PC-09",malware,T1204.002
+A13,"Proxy: 6.2 GB uploaded from FIN-LT-07 to drive.google.com personal account between 01:00 and 03:30",exfiltration,T1567.002
+A14,"DNS: 45,000 TXT queries to random 60-char subdomains of a single external domain from SRV-ERP-02 in one hour",exfiltration,T1048
+A15,"DLP: 1,900 customer records copied to USB mass storage device on WS-SALES-11",exfiltration,T1052.001
+A16,"Firewall: 3.4 GB sent over the existing HTTPS beacon channel of an already compromised host to 91.215.85.17",exfiltration,T1041
+A17,"Proxy: payroll_2026.zip (800 MB) uploaded to mega.nz by user y.bennani outside business hours",exfiltration,T1567.002
+A18,"NetFlow: steady 2 MB chunks via FTP to an external IP every 10 minutes for 9 hours from DB-01",exfiltration,T1048
+A19,"Mail gateway: 37 users received 'Facture impayée' with attachment invoice.docm containing macros from billing@atlas-invoices.top",phishing,T1566.001
+A20,"M365: user s.idrissi clicked a link to a fake Microsoft 365 login page hosted on atlas-logistics-payroll.top",phishing,T1566.002
+A21,"Teams: external account sent a QR code asking staff to re-validate MFA on a lookalike domain",phishing,T1566.003
+A22,"Mail gateway: CEO display name spoofed from ceo.atlas@gmail-secure.xyz asking accounting for an urgent wire transfer",phishing,T1566.002
+A23,"Proofpoint: 120 emails with ISO attachment 'Bon_de_livraison.iso' from a newly registered domain",phishing,T1566.001
+A24,"User report: SMS claiming to be DHL with a link to pay customs fees, opened on a corporate phone",phishing,T1566.002
+A25,"auditd on SRV-WMS-01: user www-data ran sudo -l then sudo /usr/bin/find . -exec /bin/sh \; -quit",privilege_escalation,T1548.003
+A26,"Windows 4732: user a.tazi added to the local Administrators group by a non-admin account on WS-LOG-05",privilege_escalation,T1098
+A27,"Sysmon: fodhelper.exe launched cmd.exe with high integrity from a medium integrity process (UAC bypass)",privilege_escalation,T1548.002
+A28,"EDR: exploit for vulnerable driver loaded, process token replaced with SYSTEM token on FIN-PC-03",privilege_escalation,T1068
+A29,"Windows 4698: scheduled task created by a standard user to run C:\Temp\a.exe as SYSTEM every 5 minutes",privilege_escalation,T1053.005
+A30,"Sysmon: process duplicated the token of winlogon.exe and spawned cmd.exe as NT AUTHORITY\SYSTEM",privilege_escalation,T1134
+A31,"Windows Update: KB5043080 installed successfully on 214 workstations during the maintenance window",normal,none
+A32,"Veeam: nightly backup job of SRV-ERP-02 completed, 120 GB written to the internal NAS",normal,none
+A33,"Active Directory: password changed by user m.alaoui through the self-service portal after expiry",normal,none
+A34,"Zabbix: CPU usage on SRV-WMS-01 at 85 % during the end-of-month inventory batch, back to normal after 40 minutes",normal,none
+A35,"VPN: user h.chraibi logged in from Casablanca at 08:12 with MFA, usual device and usual location",normal,none
+A36,"Antivirus: signature database updated to version 1.419.233.0 on all endpoints",normal,none

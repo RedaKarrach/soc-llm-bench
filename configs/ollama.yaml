@@ -1,0 +1,20 @@
+# Local run through Ollama (ollama pull <model> first). VRAM is not measured here.
+data:
+  alerts: data/alerts.csv
+  reports: data/ioc_reports.jsonl
+  probes: data/cve_probes.jsonl
+
+tasks: [classify, classify_few_shot, mitre, ioc_llm, ioc_hybrid, hallucination]
+
+models:
+  - {name: qwen2.5-1.5b, id: "qwen2.5:1.5b", backend: ollama}
+  - {name: llama3.2-3b, id: "llama3.2:3b", backend: ollama}
+  - {name: qwen2.5-7b, id: "qwen2.5:7b", backend: ollama}
+
+policy:
+  min_accuracy: 0.75
+  max_missed_attacks: 2
+  max_invented_iocs: 0
+  max_fabricated_cves: 2
+
+output: results
