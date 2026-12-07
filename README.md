@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo-wordmark.png" width="860" alt="soc-llm-bench: which small open model a SOC can host, and for which job"></p>
+
 # soc-llm-bench
 
 [![ci](https://github.com/RedaKarrach/soc-llm-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/RedaKarrach/soc-llm-bench/actions/workflows/ci.yml)
